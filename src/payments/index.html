@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title id="pageTitle">ARCADIA – Activate Tier Cipher</title>
+    <meta name="theme-color" content="#4A0404" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+              tech: ["Space Grotesk", "sans-serif"],
+            },
+            colors: {
+              arcadia: {
+                base: "#4A0404",
+                deepRed: "#2D0202",
+                card: "#5C0A0A",
+                gold: "#FFD700",
+                goldGlow: "#ffed4e",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --gold: #ffd700;
+        --deep: #2d0202;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: #fff;
+        overflow-x: hidden;
+        background-color: #4a0404;
+        background-image:
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 215, 0, 0.25) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 10% 90%,
+            rgba(139, 0, 0, 0.8) 0%,
+            transparent 60%
+          ),
+          linear-gradient(135deg, #5c0a0a 0%, #2d0202 100%);
+        background-attachment: fixed;
+      }
+      .bg-orbs {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 215, 0, 0.22),
+          transparent
+        );
+        animation: float 28s infinite linear;
+        opacity: 0.35;
+      }
+      .orb:nth-child(1) {
+        width: 320px;
+        height: 320px;
+        top: 10%;
+        left: 5%;
+      }
+      .orb:nth-child(2) {
+        width: 480px;
+        height: 480px;
+        bottom: 15%;
+        right: 10%;
+        animation-duration: 42s;
+      }
+      @keyframes float {
+        to {
+          transform: translate(130px, -130px) rotate(360deg);
+        }
+      }
+      .glass-card {
+        background: rgba(80, 10, 10, 0.52);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 215, 0, 0.22);
+      }
+      .plan-tab {
+        transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .plan-tab.active {
+        background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+        color: #000;
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+        transform: scale(1.05) translateY(-2px);
+      }
+      .bounce-card-active {
+        animation: pulseBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      @keyframes pulseBounce {
+        50% {
+          transform: scale(1.03);
+        }
+      }
+      .toast {
+        position: fixed;
+        bottom: 95px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: rgba(45, 2, 2, 0.95);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        border-radius: 50px;
+        padding: 14px 28px;
+        color: #fff;
+        font-weight: 500;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.4s;
+        z-index: 10005;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 90%;
+      }
+      .toast.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased pb-24">
+    <div class="bg-orbs">
+      <div class="orb"></div>
+      <div class="orb"></div>
+    </div>
+
+    <main class="max-w-2xl mx-auto px-4 pt-4 flex flex-col gap-6">
+      <header
+        class="glass-card rounded-3xl p-4 flex justify-between items-center shadow-xl border border-amber-400/20"
+      >
+        <div class="flex items-center gap-4">
+          <a
+            href="/src/dashboard/index.html"
+            class="w-11 h-11 rounded-full glass-card border border-amber-400/30 flex items-center justify-center text-arcadia-gold hover:scale-105 transition-transform"
+            aria-label="Back to dashboard"
+            ><i class="fas fa-arrow-left"></i
+          ></a>
+          <h1
+            class="font-tech font-extrabold text-xl text-arcadia-gold tracking-tight"
+          >
+            Activate Cipher
+          </h1>
+        </div>
+        <button
+          type="button"
+          class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-arcadia-gold shadow-md"
+          onclick="showToast('Secure Demo Gateway Ready')"
+          aria-label="Gateway status"
+        >
+          <i class="fas fa-shield-halved"></i>
+        </button>
+      </header>
+
+      <div
+        class="glass-card p-2 rounded-full flex gap-2 shadow-2xl border border-amber-400/30"
+      >
+        <button
+          type="button"
+          class="plan-tab flex-1 py-3 rounded-full font-tech font-bold text-xs flex flex-col items-center justify-center text-gray-300"
+          id="tab-15000"
+          data-plan="Mogul"
+          data-price="15000"
+        >
+          <span>MOGUL</span><span class="text-[10px] opacity-80">₦15,000</span>
+        </button>
+        <button
+          type="button"
+          class="plan-tab flex-1 py-3 rounded-full font-tech font-bold text-xs flex flex-col items-center justify-center text-gray-300"
+          id="tab-30000"
+          data-plan="Supernova"
+          data-price="30000"
+        >
+          <span>SUPERNOVA</span
+          ><span class="text-[10px] opacity-80">₦30,000</span>
+        </button>
+        <button
+          type="button"
+          class="plan-tab flex-1 py-3 rounded-full font-tech font-bold text-xs flex flex-col items-center justify-center text-gray-300"
+          id="tab-60000"
+          data-plan="Elixir"
+          data-price="60000"
+        >
+          <span>ELIXIR</span><span class="text-[10px] opacity-80">₦60,000</span>
+        </button>
+      </div>
+
+      <section
+        class="glass-card rounded-3xl p-8 text-center shadow-2xl relative overflow-hidden border border-amber-400/30"
+        id="activationCard"
+      >
+        <div
+          class="w-20 h-20 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 flex items-center justify-center text-black text-3xl mx-auto mb-5 shadow-xl"
+        >
+          <i class="fas fa-rocket"></i>
+        </div>
+        <h2 class="font-tech text-3xl font-black text-white mb-2">
+          Activate Wealth Tier
+        </h2>
+        <p class="text-gray-300 text-sm mb-6 font-light">
+          One-time activation cipher to unlock OTT streaming rewards, instant
+          loans, and 24/7 payouts.
+        </p>
+        <div class="bg-black/40 rounded-2xl p-5 border border-amber-400/20">
+          <div
+            id="packageName"
+            class="font-tech text-xl font-extrabold text-arcadia-gold mb-1"
+          >
+            MOGUL CIPHER
+          </div>
+          <div
+            id="packagePrice"
+            class="font-tech text-4xl font-extrabold text-amber-300"
+          >
+            ₦15,000
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="glass-card rounded-2xl p-5 flex items-center gap-4 border border-amber-400/40 shadow-lg"
+      >
+        <div
+          class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 flex items-center justify-center text-black text-xl shrink-0"
+        >
+          <i class="fas fa-bolt"></i>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-200 leading-relaxed font-medium">
+          It is highly recommended to activate immediately to ignite your compound daily returns on ARCADIA without delay.
+        </p>
+      </section>
+
+      <section
+        class="glass-card rounded-3xl p-6 sm:p-8 text-center shadow-2xl border border-amber-400/30"
+      >
+        <h2
+          class="font-tech text-xl font-bold text-arcadia-gold mb-4 flex items-center justify-center gap-2"
+        >
+          <i class="fas fa-university"></i> Manual Bank Transfer
+        </h2>
+        <div
+          class="bg-black/40 border border-amber-400/30 rounded-2xl p-5 text-left space-y-3 text-xs sm:text-sm"
+        >
+          <div class="flex justify-between items-center">
+            <span class="text-gray-400">Bank Name:</span
+            ><strong class="text-white">MONIEPOINT</strong>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-400">Account Number:</span>
+            <div class="flex items-center gap-2">
+              <strong id="accNum" class="text-arcadia-gold font-bold text-base"
+                >------</strong
+              ><button
+                type="button"
+                id="copyAccountBtn"
+                class="bg-amber-400 text-black px-2.5 py-1 rounded-lg font-bold text-xs"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-400">Account Name:</span
+            ><strong class="text-white">-------</strong>
+          </div>
+          <p
+            class="text-center text-xs text-gray-300 pt-2 border-t border-white/10"
+          >
+            Pay into the account above and upload proof of payment via WhatsApp/Telegram.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="glass-card rounded-3xl p-6 text-center shadow-xl border border-amber-400/30 space-y-3"
+      >
+        <p class="text-xs text-gray-300">
+          Already completed the transfer? Submit your payment proof below.
+        </p>
+        <button
+          type="button"
+          id="proofBtn"
+          class="block w-full py-3.5 rounded-full border-2 border-arcadia-gold text-arcadia-gold font-tech font-bold text-sm hover:bg-arcadia-gold hover:text-black transition-all"
+        >
+          <i class="fas fa-paper-plane mr-2"></i> I’ve Paid — Submit Proof
+        </button>
+      </section>
+    </main>
+
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle text-arcadia-gold"></i
+      ><span id="toastMessage"></span>
+    </div>
+
+    <script>
+      const TELEGRAM_URL = "https://t.me/Paramountentertainment9";
+      let userData = {};
+
+      try {
+        userData = JSON.parse(localStorage.getItem("arcadiaUser") || "{}");
+        console.log("[ARCADIA Payments] Loaded arcadiaUser:", userData);
+      } catch (error) {
+        console.error("[ARCADIA Payments] Could not parse arcadiaUser:", error);
+        userData = {};
+      }
+
+      const validPlans = {
+        15000: { name: "Mogul", label: "MOGUL CIPHER" },
+        30000: { name: "Supernova", label: "SUPERNOVA CIPHER" },
+        60000: { name: "Elixir", label: "ELIXIR CIPHER" },
+      };
+
+      let selectedPlan =
+        validPlans[String(userData.packagePrice)] || validPlans["15000"];
+      let selectedAmount = Number(
+        selectedPlan === validPlans["15000"]
+          ? 15000
+          : userData.packagePrice || 15000,
+      );
+
+      function updatePlanUI(planKey, saveSelection = true) {
+        const plan = validPlans[planKey];
+        if (!plan) return;
+
+        selectedPlan = plan;
+        selectedAmount = Number(planKey);
+        document
+          .querySelectorAll(".plan-tab")
+          .forEach((tab) => tab.classList.remove("active"));
+        document.getElementById(`tab-${planKey}`).classList.add("active");
+        document.getElementById("packageName").textContent = plan.label;
+        document.getElementById("packagePrice").textContent =
+          `₦${selectedAmount.toLocaleString("en-NG")}`;
+        document.title = `ARCADIA – Activate ${plan.name} Tier Cipher`;
+
+        if (saveSelection) {
+          userData.package = plan.name;
+          userData.planName = `${plan.name} Cipher`;
+          userData.packagePrice = selectedAmount;
+          localStorage.setItem("arcadiaUser", JSON.stringify(userData));
+          showToast(
+            `Selected ${plan.name.toUpperCase()} Tier (₦${selectedAmount.toLocaleString("en-NG")})`,
+          );
+        }
+
+        const card = document.getElementById("activationCard");
+        card.classList.remove("bounce-card-active");
+        void card.offsetWidth;
+        card.classList.add("bounce-card-active");
+      }
+
+      document.querySelectorAll(".plan-tab").forEach((tab) => {
+        tab.addEventListener("click", () => updatePlanUI(tab.dataset.price));
+      });
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toastMessage").textContent = message;
+        toast.classList.add("show");
+        window.setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      document
+        .getElementById("copyAccountBtn")
+        .addEventListener("click", async () => {
+          const accountNumber = document.getElementById("accNum").textContent;
+          try {
+            await navigator.clipboard.writeText(accountNumber);
+            showToast("Account number copied!");
+          } catch (error) {
+            showToast(`Account number: ${accountNumber}`);
+          }
+        });
+
+      document.getElementById("proofBtn").addEventListener("click", () => {
+        let latestUser = {};
+        try {
+          latestUser = JSON.parse(localStorage.getItem("arcadiaUser") || "{}");
+        } catch (error) {
+          console.error(
+            "[ARCADIA Payments] Could not refresh local account:",
+            error,
+          );
+        }
+
+        const planName = latestUser.planName || latestUser.label;
+        const amount = Number(latestUser.packagePrice) || selectedAmount;
+        const fullName =
+          latestUser.fullName || latestUser.username || "ARCADIA Member";
+        const email = latestUser.email || "Not provided";
+        const username = latestUser.username || "guest_user";
+
+        const messageText = [
+          "Hello Arcadia official, I have paid for the selected plan:",
+          `Type/Plan: ${planName}`,
+          `Amount: ₦${amount.toLocaleString("en-NG")}`,
+          `Full Name: ${fullName}`,
+          `Email: ${email}`,
+          `Username: @${username.replace(/^@/, "")}`,
+        ].join("\n");
+
+        const proofUrl = `${TELEGRAM_URL}?text=${encodeURIComponent(messageText)}`;
+        console.log("[ARCADIA Payments] Opening Telegram proof:", {
+          planName,
+          amount,
+          fullName,
+          email,
+          username,
+        });
+        window.open(proofUrl, "_blank", "noopener,noreferrer");
+      });
+
+      updatePlanUI(String(selectedAmount), false);
+    </script>
+  </body>
+</html>

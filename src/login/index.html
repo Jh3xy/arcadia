@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Login | ARCADIA Portal</title>
+    <meta name="theme-color" content="#4A0404" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gold: #ffd700;
+        --gold-glow: #ffed4e;
+        --bg: #4a0404;
+        --bg-deep: #2d0202;
+        --glass-bg: rgba(80, 10, 10, 0.55);
+        --glass-border: rgba(255, 215, 0, 0.25);
+        --text: #ffffff;
+        --text-light: rgba(255, 255, 255, 0.85);
+        --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+        --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 215, 0, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 10% 90%,
+            rgba(139, 0, 0, 0.8) 0%,
+            transparent 60%
+          ),
+          linear-gradient(135deg, #5c0a0a 0%, #2d0202 100%);
+        background-attachment: fixed;
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+        position: relative;
+        padding-bottom: 75px;
+      }
+      .bg-orbs {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 215, 0, 0.25),
+          transparent
+        );
+        animation: float 25s infinite linear;
+        opacity: 0.4;
+      }
+      .orb:nth-child(1) {
+        width: 300px;
+        height: 300px;
+        top: 15%;
+        left: 10%;
+        animation-duration: 28s;
+      }
+      .orb:nth-child(2) {
+        width: 480px;
+        height: 480px;
+        bottom: 20%;
+        right: 15%;
+        animation-duration: 40s;
+      }
+      @keyframes float {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        100% {
+          transform: translate(100px, -100px) rotate(360deg);
+        }
+      }
+      .app-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .app-header {
+        padding: 16px 20px;
+        background: rgba(45, 2, 2, 0.98);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--glass-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .back-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+      .back-btn:hover {
+        background: rgba(255, 215, 0, 0.2);
+        transform: scale(1.1);
+      }
+      .page-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--gold);
+        margin: 0;
+        letter-spacing: -0.5px;
+      }
+      .main-content {
+        flex: 1;
+        padding: 25px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .logo-section {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+      .logo-box {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ffd700 0%, #ff4500 100%);
+        padding: 2.5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        animation: pulse-slow 3s infinite ease-in-out;
+      }
+      @keyframes pulse-slow {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 0 45px rgba(255, 215, 0, 0.8);
+        }
+      }
+      .logo-inner {
+        width: 100%;
+        height: 100%;
+        background: var(--bg-deep);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .login-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 28px;
+        padding: 35px 25px;
+        width: 100%;
+        max-width: 480px;
+        box-shadow: 0 0 45px rgba(255, 215, 0, 0.25);
+      }
+      .login-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--gold);
+        text-align: center;
+        margin-bottom: 6px;
+        text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+      }
+      .login-subtitle {
+        font-size: 0.95rem;
+        color: var(--text-light);
+        text-align: center;
+        margin-bottom: 25px;
+      }
+      .active-package-banner {
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px dashed var(--glass-border);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .active-package-info {
+        display: flex;
+        flex-direction: column;
+      }
+      .active-package-title {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: var(--text-light);
+        letter-spacing: 0.5px;
+      }
+      .active-package-name {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--gold);
+      }
+      .active-package-badge {
+        background: var(--gradient-gold);
+        color: #000;
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 5px 12px;
+        border-radius: 20px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--gold);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .form-control {
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 14px;
+        border: 1px solid var(--glass-border);
+        background: rgba(0, 0, 0, 0.45);
+        color: var(--text);
+        font-size: 0.95rem;
+        transition: var(--transition);
+      }
+      .form-control:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        background: rgba(0, 0, 0, 0.65);
+      }
+      .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        font-size: 0.9rem;
+      }
+      .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-light);
+        cursor: pointer;
+      }
+      .forgot-pass {
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+      .forgot-pass:hover {
+        text-decoration: underline;
+      }
+      .login-btn {
+        background: var(--gradient-gold);
+        color: #000;
+        border: none;
+        padding: 18px;
+        border-radius: 50px;
+        font-size: 1.15rem;
+        font-weight: 800;
+        cursor: pointer;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 0 35px rgba(255, 215, 0, 0.5);
+        transition: var(--transition);
+        animation: bounce-btn 2.5s infinite;
+      }
+      @keyframes bounce-btn {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-7px);
+        }
+        60% {
+          transform: translateY(-3px);
+        }
+      }
+      .login-btn:hover {
+        box-shadow: 0 0 55px rgba(255, 215, 0, 0.85);
+        animation: none;
+        transform: scale(1.02);
+      }
+      .register-prompt {
+        text-align: center;
+        margin-top: 24px;
+        font-size: 0.92rem;
+        color: var(--text-light);
+      }
+      .register-prompt a {
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .register-prompt a:hover {
+        text-decoration: underline;
+      }
+      .package-overview {
+        margin-top: 28px;
+        border-top: 1px solid var(--glass-border);
+        padding-top: 20px;
+      }
+      .package-overview-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 0.85rem;
+        color: var(--gold);
+        font-weight: 700;
+        margin-bottom: 12px;
+        text-align: center;
+        letter-spacing: 0.5px;
+      }
+      .package-list-mini {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        text-align: center;
+      }
+      .package-pill {
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid var(--glass-border);
+        padding: 10px 6px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .package-pill strong {
+        display: block;
+        color: var(--gold-glow);
+        font-size: 0.85rem;
+        margin-top: 3px;
+        font-family: "Space Grotesk", sans-serif;
+      }
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(45, 2, 2, 0.98);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid var(--glass-border);
+        display: flex;
+        justify-content: space-around;
+        padding: 12px 0;
+        z-index: 1000;
+      }
+      .nav-item {
+        color: var(--text-light);
+        text-decoration: none;
+        font-size: 0.78rem;
+        text-align: center;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .nav-item i {
+        font-size: 1.3rem;
+        margin-bottom: 4px;
+      }
+      .nav-item:hover,
+      .nav-item.active {
+        color: var(--gold);
+      }
+      .toast {
+        position: fixed;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: rgba(45, 2, 2, 0.95);
+        backdrop-filter: blur(15px);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 14px 24px;
+        color: var(--text);
+        font-weight: 500;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 90%;
+      }
+      .toast.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast.success {
+        border-left: 5px solid var(--gold);
+      }
+      .toast.error {
+        border-left: 5px solid #ff4d4d;
+      }
+      @media (max-width: 480px) {
+        .login-card {
+          padding: 25px 18px;
+        }
+        .login-title {
+          font-size: 1.8rem;
+        }
+        .active-package-banner {
+          align-items: stretch;
+        }
+        .active-package-badge {
+          align-self: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-orbs">
+      <div class="orb"></div>
+      <div class="orb"></div>
+    </div>
+
+    <div class="app-container">
+      <header class="app-header">
+        <div style="display: flex; align-items: center; gap: 15px">
+          <a href="/" class="back-btn" aria-label="Go Home"
+            ><i class="fas fa-arrow-left"></i
+          ></a>
+          <h1 class="page-title">Member Login</h1>
+        </div>
+        <i
+          class="fas fa-shield-halved"
+          style="font-size: 1.4rem; color: var(--gold)"
+        ></i>
+      </header>
+
+      <main class="main-content">
+        <div class="logo-section">
+          <a href="/" style="text-decoration: none">
+            <div class="logo-box">
+              <div class="logo-inner">
+                <svg
+                  viewBox="0 0 100 100"
+                  style="width: 38px; height: 38px; fill: #ffd700"
+                >
+                  <path d="M50 5 L95 50 L50 95 L5 50 Z"></path>
+                </svg>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="login-card">
+          <h2 class="login-title">Welcome Back</h2>
+          <p class="login-subtitle">
+            Access your earnings &amp; account portal
+          </p>
+
+          <div class="active-package-banner" id="packageBanner">
+            <div class="active-package-info">
+              <span class="active-package-title">Selected Tier</span>
+              <span class="active-package-name" id="displayPackage"
+                >MOGUL CIPHER</span
+              >
+            </div>
+            <a
+              class="active-package-badge"
+              id="displayBonus"
+              href="/src/signup/index.html"
+              >₦20,000 BONUS</a
+            >
+          </div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="identity" class="form-label">Username or Email</label>
+              <input
+                type="text"
+                id="identity"
+                class="form-control"
+                placeholder="Enter your username or email"
+                required
+                autocomplete="username"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="password"
+                class="form-control"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+              />
+            </div>
+
+            <div class="form-options">
+              <label class="remember-me"
+                ><input type="checkbox" id="rememberMe" checked /> Remember
+                me</label
+              >
+              <a href="#" class="forgot-pass" id="forgotBtn"
+                >Forgot Password?</a
+              >
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+              <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+            </button>
+          </form>
+
+          <div class="register-prompt">
+            Don't have an account yet?
+            <a href="/src/signup/index.html">Register here</a>
+          </div>
+
+          <div class="package-overview">
+            <div class="package-overview-title">ARCADIA TIER ADVANTAGES</div>
+            <div class="package-list-mini">
+              <div class="package-pill">MOGUL<strong>₦15,000</strong></div>
+              <div class="package-pill">SUPERNOVA<strong>₦30,000</strong></div>
+              <div class="package-pill">ELIXIR<strong>₦60,000</strong></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="/" class="nav-item"
+          ><i class="fas fa-home"></i><span>Home</span></a
+        >
+        <a href="/#features" class="nav-item"
+          ><i class="fas fa-coins"></i><span>Earn</span></a
+        >
+        <a href="/src/login/index.html" class="nav-item active"
+          ><i class="fas fa-wallet"></i><span>Wallet</span></a
+        >
+        <a href="/src/signup/index.html" class="nav-item"
+          ><i class="fas fa-user-plus"></i><span>Register</span></a
+        >
+      </nav>
+    </div>
+
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i
+      ><span id="toastMessage">Login successful! Redirecting...</span>
+    </div>
+
+    <script>
+      const packageBanner = document.getElementById("packageBanner");
+      const displayPackage = document.getElementById("displayPackage");
+      const displayBonus = document.getElementById("displayBonus");
+      const identityInput = document.getElementById("identity");
+
+      function showToast(message, type = "success") {
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+        const icon = toast.querySelector("i");
+
+        toastMessage.textContent = message;
+        toast.className = `toast ${type} show`;
+        icon.className =
+          type === "success"
+            ? "fas fa-check-circle"
+            : "fas fa-exclamation-circle";
+        window.setTimeout(() => toast.classList.remove("show"), 3500);
+      }
+
+      function hydrateAccountBanner() {
+        try {
+          const savedUserJson = localStorage.getItem("arcadiaUser");
+
+          if (!savedUserJson) {
+            displayPackage.textContent = "NO ACTIVE TIER";
+            displayBonus.textContent = "CREATE ACCOUNT";
+            displayBonus.href = "/src/signup/index.html";
+            packageBanner.setAttribute("data-account-state", "empty");
+            identityInput.placeholder = "Create an account to login";
+            console.info("[ARCADIA Login] No saved arcadiaUser account found.");
+            return null;
+          }
+
+          const savedUser = JSON.parse(savedUserJson);
+          const planName = savedUser.planName || savedUser.package;
+          const packageBonus = Number(savedUser.packageBonus);
+
+          displayPackage.textContent = String(
+            planName || "ACTIVE CIPHER",
+          ).toUpperCase();
+          displayBonus.textContent = packageBonus
+            ? `₦${packageBonus.toLocaleString("en-NG")} BONUS`
+            : "ACTIVE CIPHER";
+          displayBonus.removeAttribute("href");
+          packageBanner.setAttribute("data-account-state", "saved");
+
+          if (savedUser.username || savedUser.email) {
+            identityInput.value = savedUser.username || savedUser.email;
+          }
+
+          console.log("[ARCADIA Login] Loaded saved account:", savedUser);
+          return savedUser;
+        } catch (error) {
+          displayPackage.textContent = "ACCOUNT DATA ERROR";
+          displayBonus.textContent = "RESET & REGISTER";
+          displayBonus.href = "/src/signup/index.html";
+          packageBanner.setAttribute("data-account-state", "error");
+          console.error("[ARCADIA Login] Could not read saved account:", error);
+          return null;
+        }
+      }
+
+      hydrateAccountBanner();
+
+      document
+        .getElementById("forgotBtn")
+        .addEventListener("click", (event) => {
+          event.preventDefault();
+          showToast(
+            "Please contact ARCADIA Support or use your activation email to reset.",
+            "error",
+          );
+        });
+
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          const identity = identityInput.value.trim();
+          const password = document.getElementById("password").value;
+          const rememberMe = document.getElementById("rememberMe").checked;
+
+          if (!identity || !password) {
+            showToast("Please enter your username/email and password", "error");
+            return;
+          }
+
+          if (password.length < 6) {
+            showToast("Password must be at least 6 characters", "error");
+            return;
+          }
+
+          let savedUser = null;
+          try {
+            const savedUserJson = localStorage.getItem("arcadiaUser");
+            savedUser = savedUserJson ? JSON.parse(savedUserJson) : null;
+          } catch (error) {
+            console.error(
+              "[ARCADIA Login] Could not parse saved account:",
+              error,
+            );
+          }
+
+          if (!savedUser) {
+            showToast("Create an account before logging in", "error");
+            window.setTimeout(() => {
+              window.location.href = "/src/signup/index.html";
+            }, 1500);
+            return;
+          }
+
+          const identityMatches =
+            identity === savedUser.username || identity === savedUser.email;
+          if (!identityMatches) {
+            showToast("Account not found with provided credentials", "error");
+            return;
+          }
+
+          const sessionData = {
+            identity,
+            rememberMe: document.getElementById("rememberMe").checked,
+            isLoggedIn: true,
+            loginTime: new Date().toISOString(),
+            account: {
+              fullName: savedUser.fullName,
+              username: savedUser.username,
+              email: savedUser.email,
+              package: savedUser.package,
+              planName: savedUser.planName,
+              packagePrice: savedUser.packagePrice,
+              packageBonus: savedUser.packageBonus,
+            },
+          };
+
+          try {
+            localStorage.setItem("arcadiaSession", JSON.stringify(sessionData));
+            console.log("[ARCADIA Login] Saved session:", sessionData);
+            showToast(
+              "Login successful! Redirecting to dashboard...",
+              "success",
+            );
+            window.setTimeout(() => {
+              window.location.href = "/src/dashboard/index.html";
+            }, 1800);
+          } catch (error) {
+            console.error("[ARCADIA Login] Could not save session:", error);
+            showToast("Could not create a local login session", "error");
+          }
+        });
+    </script>
+  </body>
+</html>

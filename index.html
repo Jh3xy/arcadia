@@ -1,0 +1,62 @@
+<!doctype html>
+<html
+  lang="en"
+  class="scroll-smooth selection:bg-amber-500 selection:text-black"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>ARCADIA</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              tech: ["Space Grotesk", "sans-serif"],
+            },
+            colors: {
+              arcadia: {
+                base: "#4A0404",
+                deepRed: "#2D0202",
+                card: "#5C0A0A",
+                glass: "rgba(255, 255, 255, 0.08)",
+                red: "#FF1E1E",
+                accent: "#FF4500",
+                gold: "#FFD700",
+              },
+            },
+            animation: {
+              float: "float 5s ease-in-out infinite",
+              "spin-slow": "spin 10s linear infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

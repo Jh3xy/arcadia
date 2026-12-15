@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Register | ARCADIA Ecosystem</title>
+    <meta name="theme-color" content="#4A0404" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gold: #ffd700;
+        --bg: #4a0404;
+        --bg-deep: #2d0202;
+        --glass-bg: rgba(80, 10, 10, 0.55);
+        --glass-border: rgba(255, 215, 0, 0.25);
+        --text: #ffffff;
+        --text-light: rgba(255, 255, 255, 0.85);
+        --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+        --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 215, 0, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 10% 90%,
+            rgba(139, 0, 0, 0.8) 0%,
+            transparent 60%
+          ),
+          linear-gradient(135deg, #5c0a0a 0%, #2d0202 100%);
+        background-attachment: fixed;
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+        position: relative;
+        padding-bottom: 75px;
+      }
+      .bg-orbs {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 215, 0, 0.25),
+          transparent
+        );
+        animation: float 25s infinite linear;
+        opacity: 0.45;
+      }
+      .orb:nth-child(1) {
+        width: 320px;
+        height: 320px;
+        top: 10%;
+        left: 5%;
+      }
+      .orb:nth-child(2) {
+        width: 500px;
+        height: 500px;
+        bottom: 15%;
+        right: 10%;
+        animation-duration: 35s;
+      }
+      @keyframes float {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        50% {
+          transform: translate(60px, -40px) scale(1.05);
+        }
+        100% {
+          transform: translate(100px, -100px) rotate(360deg);
+        }
+      }
+      .app-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .app-header {
+        padding: 16px 20px;
+        background: rgba(45, 2, 2, 0.98);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--glass-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .back-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+      .back-btn:hover {
+        background: rgba(255, 215, 0, 0.2);
+        transform: scale(1.1);
+      }
+      .page-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--gold);
+        margin: 0;
+        letter-spacing: -0.5px;
+      }
+      .main-content {
+        flex: 1;
+        padding: 25px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .logo-section {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+      .logo-box {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ffd700 0%, #ff4500 100%);
+        padding: 2.5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        animation: pulse-slow 3s infinite ease-in-out;
+      }
+      @keyframes pulse-slow {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 0 45px rgba(255, 215, 0, 0.8);
+        }
+      }
+      .logo-inner {
+        width: 100%;
+        height: 100%;
+        background: var(--bg-deep);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .registration-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 28px;
+        padding: 35px 25px;
+        width: 100%;
+        max-width: 480px;
+        box-shadow: 0 0 45px rgba(255, 215, 0, 0.25);
+      }
+      .registration-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--gold);
+        text-align: center;
+        margin-bottom: 6px;
+        text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+      }
+      .registration-subtitle {
+        font-size: 0.95rem;
+        color: var(--text-light);
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .package-selection {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .package-option {
+        background: rgba(0, 0, 0, 0.35);
+        border: 2px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 18px;
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+      }
+      .package-option:hover,
+      .package-option.selected {
+        border-color: var(--gold);
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.35);
+        transform: translateY(-3px);
+        background: rgba(0, 0, 0, 0.55);
+      }
+      .package-option input[type="radio"] {
+        display: none;
+      }
+      .package-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .package-name {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #ffffff;
+      }
+      .package-price {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--gold);
+      }
+      .package-features {
+        font-size: 0.88rem;
+        color: var(--text-light);
+        line-height: 1.4;
+      }
+      .check-icon {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        color: var(--gold);
+        font-size: 1.3rem;
+        opacity: 0;
+        transition: var(--transition);
+      }
+      .package-option.selected .check-icon {
+        opacity: 1;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--gold);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .form-control {
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 14px;
+        border: 1px solid var(--glass-border);
+        background: rgba(0, 0, 0, 0.45);
+        color: var(--text);
+        font-size: 0.95rem;
+        transition: var(--transition);
+      }
+      .form-control:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        background: rgba(0, 0, 0, 0.65);
+      }
+      .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .register-btn {
+        background: var(--gradient-gold);
+        color: #000;
+        border: none;
+        padding: 18px;
+        border-radius: 50px;
+        font-size: 1.15rem;
+        font-weight: 800;
+        cursor: pointer;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 0 35px rgba(255, 215, 0, 0.5);
+        transition: var(--transition);
+        margin-top: 12px;
+        animation: bounce-btn 2.5s infinite;
+      }
+      @keyframes bounce-btn {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-7px);
+        }
+        60% {
+          transform: translateY(-3px);
+        }
+      }
+      .register-btn:hover {
+        box-shadow: 0 0 55px rgba(255, 215, 0, 0.85);
+        animation: none;
+        transform: scale(1.02);
+      }
+      .login-prompt {
+        text-align: center;
+        margin-top: 24px;
+        font-size: 0.92rem;
+        color: var(--text-light);
+      }
+      .login-prompt a {
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .login-prompt a:hover {
+        text-decoration: underline;
+      }
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(45, 2, 2, 0.98);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid var(--glass-border);
+        display: flex;
+        justify-content: space-around;
+        padding: 12px 0;
+        z-index: 1000;
+      }
+      .nav-item {
+        color: var(--text-light);
+        text-decoration: none;
+        font-size: 0.78rem;
+        text-align: center;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .nav-item i {
+        font-size: 1.3rem;
+        margin-bottom: 4px;
+      }
+      .nav-item:hover,
+      .nav-item.active {
+        color: var(--gold);
+      }
+      .toast {
+        position: fixed;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: rgba(45, 2, 2, 0.95);
+        backdrop-filter: blur(15px);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 14px 24px;
+        color: var(--text);
+        font-weight: 500;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 90%;
+      }
+      .toast.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast.success {
+        border-left: 5px solid var(--gold);
+      }
+      .toast.error {
+        border-left: 5px solid #ff4d4d;
+      }
+      @media (max-width: 480px) {
+        .registration-card {
+          padding: 25px 18px;
+        }
+        .registration-title {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-orbs">
+      <div class="orb"></div>
+      <div class="orb"></div>
+    </div>
+
+    <div class="app-container">
+      <header class="app-header">
+        <div style="display: flex; align-items: center; gap: 15px">
+          <a href="/" class="back-btn" aria-label="Return to Home"
+            ><i class="fas fa-arrow-left"></i
+          ></a>
+          <h1 class="page-title">Register Cipher</h1>
+        </div>
+        <i
+          class="fas fa-shield-halved"
+          style="font-size: 1.4rem; color: var(--gold)"
+        ></i>
+      </header>
+
+      <main class="main-content">
+        <div class="logo-section">
+          <a href="/" style="text-decoration: none">
+            <div class="logo-box">
+              <div class="logo-inner">
+                <svg
+                  viewBox="0 0 100 100"
+                  style="width: 38px; height: 38px; fill: #ffd700"
+                >
+                  <path d="M50 5 L95 50 L50 95 L5 50 Z"></path>
+                </svg>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="registration-card">
+          <h2 class="registration-title">Join ARCADIA</h2>
+          <p class="registration-subtitle">
+            Select your tier &amp; launch your high-yield streak
+          </p>
+
+          <form id="registrationForm">
+            <div class="package-selection">
+              <label class="package-option selected" for="mogul">
+                <input
+                  type="radio"
+                  id="mogul"
+                  name="package"
+                  value="Mogul"
+                  data-plan-name="Mogul Cipher"
+                  data-price="15000"
+                  data-bonus="20000"
+                  data-stipend="300000"
+                  checked
+                />
+                <div class="package-header">
+                  <span class="package-name">MOGUL CIPHER</span
+                  ><span class="package-price">₦15,000</span>
+                </div>
+                <div class="package-features">
+                  ₦20,000 Bonus • ₦700/Stream • ₦300k Monthly Stipend • ₦20k Min
+                  Cashout
+                </div>
+                <i class="fas fa-check-circle check-icon"></i>
+              </label>
+
+              <label class="package-option" for="supernova">
+                <input
+                  type="radio"
+                  id="supernova"
+                  name="package"
+                  value="Supernova"
+                  data-plan-name="Supernova Cipher"
+                  data-price="30000"
+                  data-bonus="150000"
+                  data-stipend="5000000"
+                />
+                <div class="package-header">
+                  <span class="package-name">SUPERNOVA</span
+                  ><span class="package-price">₦30,000</span>
+                </div>
+                <div class="package-features">
+                  ₦150,000 Bonus • ₦7,000/Stream • ₦5 Million Monthly Stipend •
+                  Instant 24/7 Payouts
+                </div>
+                <i class="fas fa-check-circle check-icon"></i>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                class="form-control"
+                placeholder="Enter your full name"
+                required
+                autocomplete="name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                class="form-control"
+                placeholder="Enter your email address"
+                required
+                autocomplete="email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="username" class="form-label">Username</label>
+              <input
+                type="text"
+                id="username"
+                class="form-control"
+                placeholder="Choose a unique username"
+                required
+                autocomplete="username"
+              />
+            </div>
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="password"
+                class="form-control"
+                placeholder="Create a secure password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              />
+            </div>
+
+            <button type="submit" class="register-btn" id="registerBtn">
+              <i class="fas fa-user-plus"></i> Activate &amp; Start Earning
+            </button>
+          </form>
+
+          <div class="login-prompt">
+            Already an ARCADIA Member?
+            <a href="/src/login/index.html">Login here</a>
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="/" class="nav-item"
+          ><i class="fas fa-home"></i><span>Home</span></a
+        >
+        <a href="/#features" class="nav-item"
+          ><i class="fas fa-coins"></i><span>Earn</span></a
+        >
+        <a href="/src/login/index.html" class="nav-item"
+          ><i class="fas fa-wallet"></i><span>Wallet</span></a
+        >
+        <a href="/src/login/index.html" class="nav-item"
+          ><i class="fas fa-user"></i><span>Login</span></a
+        >
+      </nav>
+    </div>
+
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i
+      ><span id="toastMessage">Registration successful!</span>
+    </div>
+
+    <script>
+      const form = document.getElementById("registrationForm");
+      const radioInputs = document.querySelectorAll('input[name="package"]');
+
+      function updatePackageUI() {
+        document
+          .querySelectorAll(".package-option")
+          .forEach((option) => option.classList.remove("selected"));
+        const selected = document.querySelector(
+          'input[name="package"]:checked',
+        );
+        if (selected)
+          selected.closest(".package-option").classList.add("selected");
+      }
+
+      radioInputs.forEach((input) =>
+        input.addEventListener("change", updatePackageUI),
+      );
+
+      function showToast(message, type = "success") {
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+        const icon = toast.querySelector("i");
+
+        toastMessage.textContent = message;
+        toast.className = `toast ${type} show`;
+        icon.className =
+          type === "success"
+            ? "fas fa-check-circle"
+            : "fas fa-exclamation-circle";
+        window.setTimeout(() => toast.classList.remove("show"), 3500);
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!fullName || !email || !username || !password) {
+          showToast("Please complete all required fields", "error");
+          return;
+        }
+
+        if (fullName.length < 2) {
+          showToast("Enter a valid full name", "error");
+          return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showToast("Enter a valid email address", "error");
+          return;
+        }
+
+        if (!/^[a-zA-Z0-9_.-]{3,20}$/.test(username)) {
+          showToast(
+            "Username must use 3–20 letters, numbers, dots, underscores or hyphens",
+            "error",
+          );
+          return;
+        }
+
+        if (password.length < 6) {
+          showToast("Password must be at least 6 characters", "error");
+          return;
+        }
+
+        const selectedPlan = document.querySelector(
+          'input[name="package"]:checked',
+        );
+        if (!selectedPlan) {
+          showToast("Please select an ARCADIA tier plan", "error");
+          return;
+        }
+
+        const userData = {
+          fullName,
+          email,
+          username,
+          package: selectedPlan.value,
+          planName: selectedPlan.dataset.planName,
+          packagePrice: Number(selectedPlan.dataset.price),
+          packageBonus: Number(selectedPlan.dataset.bonus),
+          packageStipend: Number(selectedPlan.dataset.stipend),
+          registrationDate: new Date().toISOString(),
+        };
+
+        try {
+          localStorage.setItem("arcadiaUser", JSON.stringify(userData));
+          console.log("[ARCADIA Signup] Saved user data:", userData);
+          showToast(
+            `Welcome to ARCADIA ${userData.planName}! Redirecting...`,
+            "success",
+          );
+
+          window.setTimeout(() => {
+            window.location.href = "/src/dashboard/index.html";
+          }, 2000);
+        } catch (error) {
+          console.error("[ARCADIA Signup] Could not save user data:", error);
+          showToast(
+            "Could not save registration data in this browser",
+            "error",
+          );
+        }
+      });
+    </script>
+  </body>
+</html>
