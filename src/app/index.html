@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARCADIA · Demo menu</title>
+    <meta name="theme-color" content="#2D0202" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="demo-banner" role="note">
+      DEMO · Virtual points only. No real money, deposits or withdrawals.
+    </div>
+
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a class="app-brand" href="/src/app/" aria-label="Arcadia menu">
+          <span class="app-brand__mark">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 L95 50 L50 95 L5 50 Z" /></svg>
+          </span>
+          ARCADIA
+        </a>
+        <div class="app-header__right">
+          <div class="points-chip" title="Your virtual points">
+            <i class="fa-solid fa-coins"></i>
+            <span id="pointsBalance" class="skeleton">0000</span>
+            <span class="points-chip__unit">pts</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div>
+        <h1 class="app-title">Hey, <span id="greetName" class="skeleton">Guest 0000</span></h1>
+        <p class="app-sub">Pick where to earn points today.</p>
+      </div>
+
+      <section class="app-card" aria-label="Today's stream progress">
+        <div class="flex-between today-strip__head">
+          <span class="today-strip__label"><i class="fa-solid fa-bolt"></i> Today's stream points</span>
+          <span class="today-strip__value"><strong id="todayPoints">0</strong> / <span id="todayCap">500</span></span>
+        </div>
+        <div class="today-strip__track"><div class="today-strip__fill" id="todayFill"></div></div>
+        <p class="today-strip__meta">
+          <span id="todayStreams">0</span> rewarded streams today · resets at midnight (Lagos time)
+        </p>
+      </section>
+
+      <section class="menu-grid" aria-label="Sections">
+        <a class="menu-card" href="/src/stream/">
+          <span class="menu-card__icon"><i class="fa-solid fa-music"></i></span>
+          <h2 class="menu-card__title">Stream to Earn</h2>
+          <p class="menu-card__desc">Listen to full songs and earn 10 points for each one.</p>
+          <span class="menu-card__cta">Start streaming <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+
+        <!-- Enabled in step 5: remove is-disabled once /src/quests/ exists -->
+        <a class="menu-card is-disabled" href="/src/quests/" aria-disabled="true">
+          <span class="menu-card__icon"><i class="fa-solid fa-medal"></i></span>
+          <h2 class="menu-card__title">Quests</h2>
+          <p class="menu-card__desc">Finish simple missions for bonus points.</p>
+          <span class="menu-card__cta">Coming next</span>
+        </a>
+      </section>
+    </main>
+  </body>
+</html>
