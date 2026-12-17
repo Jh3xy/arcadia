@@ -2,7 +2,7 @@
 
 
 /**
- * supabase.js — GrowthHaven Supabase Client
+ * supabase.js — Arcadia Supabase Client
  * Usage:
  *   import { supabase } from './supabase.js'
  */
@@ -17,7 +17,7 @@ const SUPABASE_ANON = import.meta.env.VITE_SUPABASE_ANON_KEY
 // This prevents silent failures where Supabase just returns auth errors
 if (!SUPABASE_URL || !SUPABASE_ANON) {
   throw new Error(
-    '[GrowthHaven] Supabase env variables are missing.\n' +
+    '[Arcadia] Supabase env variables are missing.\n' +
     'Create a .env file at the project root with:\n' +
     '  VITE_SUPABASE_URL=...\n' +
     '  VITE_SUPABASE_ANON_KEY=...'

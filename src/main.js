@@ -1,6 +1,8 @@
 import "./variables.css";
 import "./style.css";
 
+import { ensureSession } from "./assets/js/auth.js";
+
 const app = document.querySelector("#app");
 
 app.innerHTML = `
@@ -342,5 +344,9 @@ function showPopup() {
 dismissPopup?.addEventListener("click", hidePopup);
 setTimeout(showPopup, 2500);
 setInterval(showPopup, 9000);
+
+ensureSession()
+  .then((s) => console.log("[auth] session ready, user:", s.user.id))
+  .catch((e) => console.error("[auth] failed:", e.message));
 
 console.log("[VITE]: Status 200");
