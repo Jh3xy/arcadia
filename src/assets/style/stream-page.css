@@ -1,0 +1,23 @@
+
+
+/* stream-page.css — Font Awesome sizing for the GrowthHaven-derived player CSS.
+   The original CSS sized Lucide <svg>s inline; FA icons are <i> glyphs. */
+.music-search-icon i { font-size: 15px; }
+.music-grid-empty i { font-size: 18px; }
+
+.music-song-card__play-overlay i { font-size: 22px; }
+.music-song-card__play-btn i,
+.music-song-card__like-btn i { font-size: 13px; }
+
+.music-ctrl-btn i { font-size: 16px; }
+.music-ctrl-btn--primary i { font-size: 18px; }
+.music-ctrl-btn--lg i { font-size: 26px; }
+.music-expanded-controls .music-ctrl-btn:not(.music-ctrl-btn--lg) i { font-size: 22px; }
+.music-like-btn i { font-size: 20px; }
+.music-mini-player__expand i,
+.music-expanded-player__close i { font-size: 16px; }
+
+/* FA's play glyph sits visually left of centre inside a circle */
+.music-ctrl-btn--primary .fa-play,
+.music-ctrl-btn--lg .fa-play { margin-left: 2px; }
+
