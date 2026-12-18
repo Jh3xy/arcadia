@@ -1,0 +1,123 @@
+
+:root {
+  /* Arcadia color palette */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-gold: #ffd700;
+
+  --color-arcadia-base: #4a0404;
+  --color-arcadia-glass-base: #500a0a;
+  --color-arcadia-deep-red: #2d0202;
+  --color-arcadia-card: #5c0a0a;
+  --color-arcadia-glass: rgba(255, 255, 255, 0.08);
+  --color-arcadia-red: #ff1e1e;
+  --color-arcadia-accent: #ff4500;
+
+  /* Compatibility aliases from the extracted design system */
+  --color-1: var(--color-black);
+  --color-2: var(--color-arcadia-base);
+  --color-3: var(--color-white);
+  --color-4: var(--color-arcadia-glass-base);
+  --color-5: var(--color-arcadia-deep-red);
+  --color-6: var(--color-gray-100);
+  --color-7: var(--color-gray-200);
+  --color-8: var(--color-gold);
+  --color-9: var(--color-gray-300);
+  --color-10: var(--color-arcadia-card);
+  --color-11: var(--color-amber-400);
+  --color-12: var(--color-amber-500);
+  --color-13: var(--color-gray-400);
+
+  /* Typography */
+  --font-sans: Inter, sans-serif;
+  --font-tech: "Space Grotesk", sans-serif;
+  --font-size-11: 11px;
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-size-30: 30px;
+  --font-size-36: 36px;
+  --font-size-48: 48px;
+  --font-size-60: 60px;
+  --font-size-72: 72px;
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  --line-height-16: 16px;
+  --line-height-20: 20px;
+  --line-height-24: 24px;
+  --line-height-28: 28px;
+  --line-height-29-25: 29.25px;
+  --line-height-32: 32px;
+  --line-height-36: 36px;
+  --line-height-48: 48px;
+  --line-height-60: 60px;
+  --line-height-72: 72px;
+
+  /* Spacing scale: values extracted from the design tokens */
+  --space-0: 0px;
+  --space-px: 1px;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-625: 6.5px;
+  --space-1-875: 7.5px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-28: 112px;
+  --space-33-875: 135.5px;
+  --space-40: 160px;
+  --space-56: 224px;
+  --space-58: 232px;
+
+  /* Tailwind standard layout sizes and original breakpoints */
+  --container-max: 80rem;
+  --container-content: 64rem;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --header-height: 80px;
+
+  /* Radii, borders, shadows and effects */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+  --border-gold-subtle: rgba(255, 215, 0, 0.2);
+  --border-gold-strong: rgba(255, 215, 0, 0.4);
+  --border-white-subtle: rgba(255, 255, 255, 0.1);
+  --shadow-glass: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --shadow-gold: 0 20px 25px -5px rgba(245, 158, 11, 0.3);
+  --text-shadow-gold: 0 0 15px rgba(255, 215, 0, 0.6);
+  --glass-background: rgba(80, 10, 10, 0.45);
+  --glass-blur: 16px;
+}

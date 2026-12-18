@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcadia | Activate Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="variable.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Mobile backdrop -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo" aria-label="Lorem home">
+        <!-- <a href="/" class="flex items-center gap-3.5 group" aria-label="Arcadia home">
+            <div class="logo-mark relative w-11 h-11 rounded-full flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
+              <div class="w-full h-full bg-arcadia-deepRed rounded-full flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-6 h-6 fill-arcadia-gold"><path d="M50 5 L95 50 L50 95 L5 50 Z"/></svg>
+              </div>
+            </div>
+            <span class="text-3xl font-tech font-extrabold tracking-tighter text-white drop-shadow-md">ARCADIA</span>
+          </a> -->
+        <a href="/src/dashboard/" class="flex items-center gap-3.5 group" style="text-decoration: none; color: var(--text-primary);
+    margin: 0 0 0.85rem;
+    letter-spacing: -0.3px;
+    line-height: 1.2;">
+          Dashboard
+        </a>
+        </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-item">
+          <a href="#home" class="nav-link">Home</a>
+        </li>
+
+        <!-- Dropdown 1 -->
+        <li class="nav-item has-dropdown">
+          <button type="button" class="nav-link dropdown-toggle">
+            Dolor Sit <i class="bx bx-chevron-down chevron"></i>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item">
+              <i class="bx bxs-bank"></i>
+              <div>
+                <strong>Lorem Ipsum Dolor</strong>
+                <span>Sit amet consectetur</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <i class="bx bx-candlestick"></i>
+              <div>
+                <strong>Adipiscing Elit</strong>
+                <span>Sed do eiusmod tempor</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item claim-powerbank-btn">
+              <i class="bxs-battery-charging bx"></i>
+              <div>
+                <strong>Incididunt Ut Labore</strong>
+                <span>Et dolore magna aliqua</span>
+              </div>
+            </a>
+          </div>
+        </li>
+
+        <!-- Dropdown 2 -->
+        <li class="nav-item has-dropdown">
+          <button type="button" class="nav-link dropdown-toggle">
+            Amet Elit <i class="bx bx-chevron-down chevron"></i>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item">
+              <i class="bx bx-line-chart"></i>
+              <div>
+                <strong>Ut Enim Ad</strong>
+                <span>Minim veniam quis nostrud</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <i class="bx bx-football"></i>
+              <div>
+                <strong>Exercitation Ullamco</strong>
+                <span>Laboris nisi ut aliquip</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <i class="bx bx-broadcast"></i>
+              <div>
+                <strong>Ex Ea Commodo</strong>
+                <span>Consequat duis aute irure</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <i class="bx bx-play-circle"></i>
+              <div>
+                <strong>Duis Aute Irure</strong>
+                <span>Dolor in reprehenderit</span>
+              </div>
+            </a>
+          </div>
+        </li>
+
+        <!-- Dropdown 3 -->
+        <li class="nav-item has-dropdown">
+          <button type="button" class="nav-link dropdown-toggle">
+            Tempor <i class="bx bx-chevron-down chevron"></i>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item">
+              <i class="bx bxs-store-alt"></i>
+              <div>
+                <strong>Voluptate Velit</strong>
+                <span>Esse cillum dolore eu</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <i class="bx bx-calculator"></i>
+              <div>
+                <strong>Fugiat Nulla</strong>
+                <span>Pariatur excepteur sint</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <i class="bx bx-bulb"></i>
+              <div>
+                <strong>Occaecat Cupidatat</strong>
+                <span>Non proident sunt in</span>
+              </div>
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-item"><a href="#" class="nav-link">Culpa Qui</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Officia Deserunt</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Mollit Anim</a></li>
+
+        <!-- Mobile drawer auth buttons -->
+        <div class="mobile-auth">
+          <a href="#" class="tm-btn btn-secondary">Lorem</a>
+          <a href="#" class="tm-btn btn-primary">Ipsum Dolor Sit</a>
+        </div>
+      </ul>
+    </div>
+  </nav>
+
+  <canvas id="confettiCanvas"></canvas>
+  <div id="toastContainer" class="opt-toast-container"></div>
+
+  <!-- Activate card -->
+  <main class="activate-wrapper" id="home">
+    <div class="activate-card">
+      <div id="activationFormContent">
+        <i class="bx bx-check-shield act-shield-icon"></i>
+
+        <h1 class="act-title">You're Almost There!</h1>
+
+        <p class="act-desc">
+          Welcome to <span class="usr-white">Arcadia</span>! Your selected
+          package is <span class="pkg-gold" id="selectedPackageName">loading...</span>. <br>
+          Enter your <span class="pkg-gold">coupon code</span> to verify it and
+          continue.
+        </p>
+
+        <form id="activateForm">
+          <input
+            type="text"
+            id="couponCode"
+            name="coupon_code"
+            class="share-input"
+            placeholder="ACD-XXXXXXX"
+            aria-label="Coupon code"
+            pattern="ACD-[A-Z0-9]{7}"
+            title="Enter a code in the format ACD-XXXXXXX"
+            minlength="11"
+            maxlength="11"
+            required
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+          />
+          <button type="submit" id="activateButton" class="act-btn">
+            Verify Coupon
+          </button>
+        </form>
+
+        <p
+          id="activationStatus"
+          class="activation-status"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+
+        <div>
+          <a href="/src/vendors/index.html" class="need-id-link">Need a coupon code? Get one here</a>
+        </div>
+      </div>
+
+      <section id="activationSuccess" aria-live="polite" hidden>
+        <i class="bx bx-check-shield act-shield-icon"></i>
+        <h1 class="act-title">Coupon Code Verified</h1>
+        <p class="act-desc">
+          Your coupon code has been verified for the
+          <span class="pkg-gold" id="successPackageName"></span> package.
+          Your account is queued for activation and is expected to be fully
+          activated within 24 hours. Full withdrawal access will be available
+          once activation is complete.
+        </p>
+        <a href="/src/login/index.html" class="act-btn act-btn-link">
+          Continue to Login
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <!-- Popup modal -->
+  <!-- <div class="pb-modal-overlay" id="powerbankModal" aria-hidden="true">
+    <div class="pb-modal-box" role="dialog" aria-labelledby="pbModalTitle">
+      <button type="button" class="pb-modal-close" id="closePbModal" aria-label="Close popup">
+        <i class="bx bx-x"></i>
+      </button>
+      <div class="pb-modal-img" role="img" aria-label="Image placeholder">
+        <i class="bx bx-image-alt"></i>
+      </div>
+      <div class="pb-modal-body">
+        <span class="flyer-tag">Lorem Ipsum Dolor</span>
+        <h3 id="pbModalTitle">Lorem <span class="gold-text">Ipsum Dolor</span> Sit Amet</h3>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud.
+        </p>
+        <div class="pb-modal-actions">
+          <a href="#" class="tm-btn btn-primary">
+            <i class="bx bxs-crown"></i> Lorem Ipsum
+          </a>
+          <button type="button" class="tm-btn btn-secondary" id="closePbModalBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-inner">
+        <a href="#home" class="footer-logo" aria-label="Lorem">
+          <span class="brand-wordmark">Arcadia<span>.</span></span>
+        </a>
+
+        <p class="footer-text">
+          Welcome to the nexus of high-velocity profit. A premier multinational bureau—a global trading ecosystem focused entirely on engineered experiences built on innovation, security, and trust.
+        </p>
+
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bx bxl-twitter"></i></a>
+          <a href="#" aria-label="Telegram"><i class="bx bxl-telegram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-container">
+      <div class="footer-copy">© 2026 Arcadia. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script type="module" src="./activate.js"></script>
+</body>
+</html>

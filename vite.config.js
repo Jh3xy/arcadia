@@ -21,6 +21,8 @@ export default defineConfig({
         payments: resolve(import.meta.dirname, "src/payments/index.html"),
         app: resolve(import.meta.dirname, "src/app/index.html"),
         stream: resolve(import.meta.dirname, "src/stream/index.html"),
+        activate: resolve(import.meta.dirname, "src/activate/index.html"),
+        vendors: resolve(import.meta.dirname, "src/vendors/index.html"),
       },
     },
   },
