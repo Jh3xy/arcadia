@@ -15,11 +15,13 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
+    <script src="../assets/js/wallet.js"></script>
     <script type="module" src="./stream.js"></script>
   </head>
   <body>
+
     <div class="demo-banner" role="note">
-      DEMO · Virtual points only. No real money, deposits or withdrawals.
+      DEMO · Naira values are virtual equivalents only. No real money or withdrawals.
     </div>
 
     <header class="app-header">
@@ -31,11 +33,10 @@
           ARCADIA
         </a>
         <div class="app-header__right">
-          <a class="app-back" href="/src/app/"><i class="fa-solid fa-arrow-left"></i> Home</a>
-          <div class="points-chip" title="Your virtual points">
-            <i class="fa-solid fa-coins"></i>
+          <a class="app-back" href="/src/dashboard/"><i class="fa-solid fa-arrow-left"></i> Home</a>
+          <div class="points-chip" title="Your virtual naira-equivalent balance">
+            <i class="fa-solid fa-wallet"></i>
             <span id="pointsBalance" class="skeleton">0000</span>
-            <span class="points-chip__unit">pts</span>
           </div>
         </div>
       </div>
@@ -44,12 +45,12 @@
     <main class="app-main">
       <div>
         <h1 class="app-title">Stream &amp; Earn</h1>
-        <p class="app-sub">Find your favourite videos. Listen through to earn points.</p>
+        <p class="app-sub">Find your favourite videos. Eligible streams add to your virtual balance.</p>
       </div>
 
       <section class="app-card" aria-label="Today's stream progress">
         <div class="flex-between today-strip__head">
-          <span class="today-strip__label"><i class="fa-solid fa-bolt"></i> Today's stream points</span>
+          <span class="today-strip__label"><i class="fa-solid fa-bolt"></i> Today's stream value</span>
           <span class="today-strip__value"><strong id="todayPoints">0</strong> / <span id="todayCap">500</span></span>
         </div>
         <div class="today-strip__track"><div class="today-strip__fill" id="todayFill"></div></div>

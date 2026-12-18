@@ -15,11 +15,12 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
+    <script src="../assets/js/wallet.js"></script>
     <script type="module" src="./app.js"></script>
   </head>
   <body>
     <div class="demo-banner" role="note">
-      DEMO · Virtual points only. No real money, deposits or withdrawals.
+      DEMO · Naira values are virtual equivalents only. No real money or withdrawals.
     </div>
 
     <header class="app-header">
@@ -31,10 +32,9 @@
           ARCADIA
         </a>
         <div class="app-header__right">
-          <div class="points-chip" title="Your virtual points">
-            <i class="fa-solid fa-coins"></i>
+          <div class="points-chip" title="Your virtual naira-equivalent balance">
+            <i class="fa-solid fa-wallet"></i>
             <span id="pointsBalance" class="skeleton">0000</span>
-            <span class="points-chip__unit">pts</span>
           </div>
         </div>
       </div>
@@ -43,12 +43,12 @@
     <main class="app-main">
       <div>
         <h1 class="app-title">Hey, <span id="greetName" class="skeleton">Guest 0000</span></h1>
-        <p class="app-sub">Pick where to earn points today.</p>
+        <p class="app-sub">Pick where to grow your virtual balance today.</p>
       </div>
 
       <section class="app-card" aria-label="Today's stream progress">
         <div class="flex-between today-strip__head">
-          <span class="today-strip__label"><i class="fa-solid fa-bolt"></i> Today's stream points</span>
+          <span class="today-strip__label"><i class="fa-solid fa-bolt"></i> Today's stream value</span>
           <span class="today-strip__value"><strong id="todayPoints">0</strong> / <span id="todayCap">500</span></span>
         </div>
         <div class="today-strip__track"><div class="today-strip__fill" id="todayFill"></div></div>
@@ -61,7 +61,7 @@
         <a class="menu-card" href="/src/stream/">
           <span class="menu-card__icon"><i class="fa-solid fa-music"></i></span>
           <h2 class="menu-card__title">Stream to Earn</h2>
-          <p class="menu-card__desc">Listen to full songs and earn 10 points for each one.</p>
+          <p class="menu-card__desc">Listen to eligible songs and earn virtual naira-equivalent rewards.</p>
           <span class="menu-card__cta">Start streaming <i class="fa-solid fa-arrow-right"></i></span>
         </a>
 
@@ -69,7 +69,7 @@
         <a class="menu-card is-disabled" href="/src/quests/" aria-disabled="true">
           <span class="menu-card__icon"><i class="fa-solid fa-medal"></i></span>
           <h2 class="menu-card__title">Quests</h2>
-          <p class="menu-card__desc">Finish simple missions for bonus points.</p>
+          <p class="menu-card__desc">Finish simple missions for virtual balance bonuses.</p>
           <span class="menu-card__cta">Coming next</span>
         </a>
       </section>

@@ -5,7 +5,7 @@
  *  - tracks are keyed by catalog uuid (track.id), not the YouTube video_id
  *  - rewards use start_stream(p_track_id) / complete_stream(p_session_id)
  *  - likes live in localStorage (cosmetic, per browser); no play_history
- *  - Font Awesome icons; points instead of naira; no deposit gate
+ *  - Database rewards use points; the UI displays their virtual naira equivalent
  */
 import { supabase } from "../assets/js/supabase.js";
 import { showToast, setBalance, loadTodayStatus, lagosToday } from "../assets/js/shell.js";
@@ -682,7 +682,7 @@ function handleStreamStartError(err, trackId) {
     return;
   }
   setAllSurfaces("idle", trackId);
-  if (msg.includes("not eligible")) showToast("This track doesn't earn points.", "info");
+  if (msg.includes("not eligible")) showToast("This track doesn't have a reward.", "info");
   else if (msg.includes("Not authenticated")) showToast("Session expired. Refresh the page.", "error");
   else showToast("Couldn't start reward tracking for this track.", "warning");
 }
@@ -753,7 +753,7 @@ function handleRewardComplete(session, result) {
   setAllSurfaces("earned", id);
   spawnEarnFloat(id, points);
   if (result?.balance != null) setBalance(result.balance);
-  showToast(`+${points} points earned!`, "success");
+  showToast(`+${formatNaira(points * 10)} added to your balance!`, "success");
   refreshTodayStatus();
 }
 
@@ -792,7 +792,7 @@ function pillLabel(status) {
     idle: "",
     active: "Earning",
     paused: "Paused",
-    earned: `+${state.lastEarned} pts!`,
+    earned: `+${formatNaira(state.lastEarned * 10)}!`,
     capped: "Cap reached",
     already_earned_today: "Earned today",
   }[status] ?? "";
@@ -803,7 +803,7 @@ function trackerLabel(status) {
     idle: "",
     active: "Earning reward",
     paused: "Timer paused",
-    earned: `+${state.lastEarned} pts earned!`,
+    earned: `+${formatNaira(state.lastEarned * 10)} added`,
     capped: "Daily limit reached",
     already_earned_today: "Already earned today",
   }[status] ?? "";
@@ -854,12 +854,16 @@ function spawnEarnFloat(trackId, points) {
   if (!wrap) return;
   const el = document.createElement("div");
   el.className = "music-earn-float";
-  el.textContent = `+${points} pts`;
+  el.textContent = `+${formatNaira(points * 10)}`;
   wrap.appendChild(el);
   el.addEventListener("animationend", () => el.remove(), { once: true });
 }
 
 // ─── UTILS ────────────────────────────────────────────────────────
+
+function formatNaira(amount) {
+  return window.ArcadiaWallet.formatNaira(amount);
+}
 
 function fmtTime(sec) {
   if (!sec || isNaN(sec)) return "0:00";

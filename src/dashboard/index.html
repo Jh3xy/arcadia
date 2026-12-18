@@ -243,19 +243,16 @@
       </div>
 
       <div class="flex flex-col gap-2">
-        <button
+        <a
+          href="/src/stream/"
           type="button"
           class="flex items-center gap-3.5 px-4 py-3 text-gray-200 text-left font-medium text-sm rounded-xl hover:bg-white/5 border border-transparent hover:border-amber-500/20"
-          onclick="
-            closeDrawer();
-            openActivationCipher();
-          "
         >
           <i
             class="fas fa-tower-broadcast text-arcadia-gold w-5 text-center"
           ></i>
-          OTT Streaming Pulse
-        </button>
+          Stream to Earn
+        </a>
         <button
           type="button"
           class="flex items-center gap-3.5 px-4 py-3 text-gray-200 text-left font-medium text-sm rounded-xl hover:bg-white/5 border border-transparent hover:border-amber-500/20"
@@ -595,18 +592,18 @@
           <i class="fas fa-bolt text-arcadia-gold"></i> High-Yield Channels
         </h2>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <button
+          <a
+            href="/src/stream/"
             type="button"
             class="glass-card p-5 rounded-2xl text-center cursor-pointer hover:border-amber-400 transition-all hover:-translate-y-1 shadow-lg"
-            onclick="openModal('activationRequiredModal')"
           >
             <span
               class="w-12 h-12 rounded-xl bg-amber-500/20 text-arcadia-gold flex items-center justify-center text-xl mx-auto mb-3"
               ><i class="fas fa-tower-broadcast"></i></span
             ><span class="font-tech font-bold text-white text-sm block"
-              >OTT Stream</span
+              >Stream to Earn</span
             >
-          </button>
+          </a>
           <button
             type="button"
             class="glass-card p-5 rounded-2xl text-center cursor-pointer hover:border-amber-400 transition-all hover:-translate-y-1 shadow-lg"
@@ -732,6 +729,7 @@
       ><span id="toastMessage"></span>
     </div>
 
+    <script src="/src/assets/js/wallet.js"></script>
     <script>
       let userData = null;
       let balanceVisible = true;
@@ -773,6 +771,7 @@
         (userData?.package ? `${userData.package} Cipher` : null);
       const packageName = selectedPackageName || "Mogul Cipher";
       const packageBonus = Number(userData?.packageBonus) || 20000;
+      let balanceNaira = window.ArcadiaWallet.getBalanceNaira(userData);
 
       function formatNaira(amount) {
         return `₦${Number(amount).toLocaleString("en-NG")}`;
@@ -794,7 +793,7 @@
             ? `You've chosen the ${selectedPackageName} package.`
             : "No package is selected for this account.";
         document.getElementById("totalBalance").textContent = balanceVisible
-          ? formatNaira(packageBonus)
+          ? formatNaira(balanceNaira)
           : "₦••••••••";
         renderHistory();
       }

@@ -5,7 +5,24 @@
 import { supabase } from "./supabase.js";
 import { ensureSession } from "./auth.js";
 
-const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+const fmtNaira = (points) => window.ArcadiaWallet.formatNaira(Number(points || 0) * 10);
+
+function readArcadiaUser() {
+  try {
+    return JSON.parse(localStorage.getItem("arcadiaUser") || "null");
+  } catch (error) {
+    console.error("[shell] Could not parse arcadiaUser:", error);
+    return null;
+  }
+}
+
+function setStoredBalance() {
+  const el = document.getElementById("pointsBalance");
+  if (!el) return;
+  const balanceNaira = window.ArcadiaWallet.getBalanceNaira(readArcadiaUser());
+  el.textContent = window.ArcadiaWallet.formatNaira(balanceNaira);
+  el.classList.remove("skeleton");
+}
 
 // "YYYY-MM-DD" in Africa/Lagos, the same day boundary the server uses for stream_day.
 export const lagosToday = () =>
@@ -28,7 +45,10 @@ export function showToast(message, type = "info") {
 export function setBalance(points) {
   const el = document.getElementById("pointsBalance");
   if (!el) return;
-  el.textContent = fmt(points);
+  const userData = readArcadiaUser();
+  const balanceNaira = window.ArcadiaWallet.updateFromPoints(userData, points);
+  if (balanceNaira === null) return;
+  el.textContent = window.ArcadiaWallet.formatNaira(balanceNaira);
   el.classList.remove("skeleton");
 }
 
@@ -38,8 +58,8 @@ export function renderTodayStrip(status) {
   const cap = Number(s.daily_cap_points) || 0;
   const pts = Number(s.today_points) || 0;
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  set("todayPoints", fmt(pts));
-  set("todayCap", fmt(cap));
+  set("todayPoints", fmtNaira(pts));
+  set("todayCap", fmtNaira(cap));
   set("todayStreams", fmt(s.today_streams));
   const fill = document.getElementById("todayFill");
   if (fill && cap) fill.style.width = `${Math.min((pts / cap) * 100, 100)}%`;
@@ -59,6 +79,8 @@ export async function loadTodayStatus() {
  * Session, daily login, header balance chip. Returns the profile row, or null.
  */
 export async function initShell() {
+  setStoredBalance();
+
   try {
     await ensureSession();
   } catch (err) {
@@ -79,7 +101,6 @@ export async function initShell() {
 
   if (error) {
     console.warn("[shell] profile load:", error.message);
-    setBalance(0);
     return null;
   }
 
